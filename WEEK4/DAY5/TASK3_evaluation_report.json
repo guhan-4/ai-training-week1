@@ -1,0 +1,24 @@
+{
+  "resume_count": 8,
+  "v1": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "exact_skill_set_accuracy": 1.0
+  },
+  "v2": {
+    "precision": 1.0,
+    "recall": 0.975609756097561,
+    "exact_skill_set_accuracy": 0.875
+  },
+  "v2_average_absolute_score_difference": 0.25,
+  "score_differences": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+  ]
+}

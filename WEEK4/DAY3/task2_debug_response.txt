@@ -1,0 +1,12 @@
+[
+  {"id": "T01", "category": "billing", "priority": "high"},
+  {"id": "T02", "category": "account_access", "priority": "high"},
+  {"id": "T03", "category": "technical_issue", "priority": "low"},
+  {"id": "T04", "category": "shipping", "priority": "high"},
+  {"id": "T05", "category": "returns_refunds", "priority": "low"},
+  {"id": "T06", "category": "billing", "priority": "low"},
+  {"id": "T07", "category": "account_access", "priority": "high"},
+  {"id": "T08", "category": "shipping", "priority": "low"},
+  {"id": "T09", "category": "technical_issue", "priority": "high"},
+  {"id": "T10", "category": "returns_refunds", "priority": "low"}
+]

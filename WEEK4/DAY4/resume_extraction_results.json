@@ -1,0 +1,230 @@
+{
+  "model": "llama3.2",
+  "temperature": 0,
+  "prompt_version": "v1",
+  "prompt_file": "C:\\Users\\Lenovo\\Desktop\\Python\\WEEK4\\DAY4\\resume_extraction_prompts\\v1.txt",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "candidate_name": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "years_of_experience": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0
+      },
+      "education": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "strengths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "candidate_name",
+      "skills",
+      "years_of_experience",
+      "education",
+      "strengths",
+      "gaps"
+    ],
+    "additionalProperties": false
+  },
+  "resumes": [
+    {
+      "file": "resume_01.pdf",
+      "characters": 141,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Maya Chen\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_of_experience\": 5, \"education\": [\"BSc Computer Science\"], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Maya Chen",
+        "skills": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "years_of_experience": 5,
+        "education": [
+          "BSc Computer Science"
+        ],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": "",
+      "manual_field_errors": []
+    },
+    {
+      "file": "resume_02.pdf",
+      "characters": 310,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Noah Patel\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_of_experience\": 3, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Noah Patel",
+        "skills": [
+          "SQL",
+          "Excel",
+          "Power BI",
+          "Python"
+        ],
+        "years_of_experience": 3,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": "",
+      "manual_field_errors": []
+    },
+    {
+      "file": "resume_03.pdf",
+      "characters": 153,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Leila Morgan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility\"], \"years_of_experience\": 6, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Leila Morgan",
+        "skills": [
+          "Figma",
+          "prototyping",
+          "usability testing",
+          "accessibility"
+        ],
+        "years_of_experience": 6,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": "",
+      "manual_field_errors": [
+        "strengths"
+      ]
+    },
+    {
+      "file": "resume_04.pdf",
+      "characters": 143,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Omar Rivera\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_of_experience\": 4, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Omar Rivera",
+        "skills": [
+          "AWS",
+          "Terraform",
+          "Kubernetes",
+          "CI/CD"
+        ],
+        "years_of_experience": 4,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": ""
+    },
+    {
+      "file": "resume_05.txt",
+      "characters": 111,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Ava Kim\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_of_experience\": 2, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Ava Kim",
+        "skills": [
+          "Linux",
+          "Wireshark",
+          "Splunk",
+          "incident response"
+        ],
+        "years_of_experience": 2,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": ""
+    },
+    {
+      "file": "resume_06.txt",
+      "characters": 120,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Eli Thompson\", \"skills\": [\"Agile\", \"Jira\", \"budgeting\", \"stakeholder communication\"], \"years_of_experience\": 7, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Eli Thompson",
+        "skills": [
+          "Agile",
+          "Jira",
+          "budgeting",
+          "stakeholder communication"
+        ],
+        "years_of_experience": 7,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": ""
+    },
+    {
+      "file": "resume_07.txt",
+      "characters": 105,
+      "read_error": null,
+      "raw_response": "{\"candidate_name\": \"Sara Okafor\", \"skills\": [\"JavaScript\", \"React\", \"CSS\", \"accessibility\"], \"years_of_experience\": 1, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": "Sara Okafor",
+        "skills": [
+          "JavaScript",
+          "React",
+          "CSS",
+          "accessibility"
+        ],
+        "years_of_experience": 1,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": ""
+    },
+    {
+      "file": "scanned.pdf",
+      "characters": 0,
+      "read_error": "no text found (scanned/image-only or blank PDF)",
+      "raw_response": "{\"candidate_name\": null, \"skills\": [], \"years_of_experience\": null, \"education\": [], \"strengths\": [], \"gaps\": []}",
+      "data": {
+        "candidate_name": null,
+        "skills": [],
+        "years_of_experience": null,
+        "education": [],
+        "strengths": [],
+        "gaps": []
+      },
+      "validation_error": ""
+    }
+  ],
+  "manual_audit": {
+    "files": [
+      "resume_01.pdf",
+      "resume_02.pdf",
+      "resume_03.pdf"
+    ],
+    "fields_checked": 18,
+    "field_error_count": 1
+  }
+}

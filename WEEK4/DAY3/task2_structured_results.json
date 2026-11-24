@@ -1,0 +1,959 @@
+{
+  "model": "llama3.2",
+  "resumes": [
+    {
+      "id": "R1",
+      "text": "Aarav Mehta is a software developer with 3 years of experience building web applications. His skills include Python, Django, PostgreSQL, and Docker.",
+      "expected": {
+        "name": "Aarav Mehta",
+        "skills": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "Docker"
+        ],
+        "years_experience": 3
+      }
+    },
+    {
+      "id": "R2",
+      "text": "Mina Park has worked as a data analyst for 5 years. She uses SQL, Excel, Power BI, and Python to create reports and dashboards.",
+      "expected": {
+        "name": "Mina Park",
+        "skills": [
+          "SQL",
+          "Excel",
+          "Power BI",
+          "Python"
+        ],
+        "years_experience": 5
+      }
+    },
+    {
+      "id": "R3",
+      "text": "Luis Ortega is a cybersecurity analyst with 2 years of professional experience. His technical skills are Linux, Wireshark, Splunk, and incident response.",
+      "expected": {
+        "name": "Luis Ortega",
+        "skills": [
+          "Linux",
+          "Wireshark",
+          "Splunk",
+          "incident response"
+        ],
+        "years_experience": 2
+      }
+    },
+    {
+      "id": "R4",
+      "text": "Nadia Hassan has 7 years of experience as a UX designer. She is skilled in Figma, prototyping, usability testing, and accessibility design.",
+      "expected": {
+        "name": "Nadia Hassan",
+        "skills": [
+          "Figma",
+          "prototyping",
+          "usability testing",
+          "accessibility design"
+        ],
+        "years_experience": 7
+      }
+    },
+    {
+      "id": "R5",
+      "text": "Ethan Brooks is a cloud engineer with 4 years of experience managing infrastructure. His skills include AWS, Terraform, Kubernetes, and CI/CD.",
+      "expected": {
+        "name": "Ethan Brooks",
+        "skills": [
+          "AWS",
+          "Terraform",
+          "Kubernetes",
+          "CI/CD"
+        ],
+        "years_experience": 4
+      }
+    }
+  ],
+  "prompt_texts": {
+    "plain_and_json_mode": "Extract the resume into exactly one JSON object with exactly these keys: name (string), skills (array of strings), years_experience (non-negative integer). Use only information in the paragraph. Return JSON only, with no markdown or explanation.\nResume: {resume}",
+    "bad": {
+      "vague_instruction": "Read this resume and do the right thing.\nResume: {resume}",
+      "no_output_format": "Extract the person's name, skills, and years of experience from this resume.\nResume: {resume}",
+      "no_examples": "Extract name, skills, and years_experience. Return JSON only.\nResume: {resume}",
+      "conflicting_instructions": "Return only a JSON object with name, skills, and years_experience. Also explain your reasoning in prose outside the JSON, and do not return JSON.\nResume: {resume}"
+    },
+    "rewritten": {
+      "vague_instruction": "Extract the resume into exactly one JSON object with exactly these keys: name (string), skills (array of strings), years_experience (non-negative integer). Use only information in the paragraph. Return JSON only, with no markdown or explanation.\nResume: {resume}",
+      "no_output_format": "Extract the resume into exactly one JSON object with exactly these keys: name (string), skills (array of strings), years_experience (non-negative integer). Use only information in the paragraph. Return JSON only, with no markdown or explanation.\nResume: {resume}",
+      "no_examples": "Example resume: Jordan Lee is a QA engineer with 6 years of experience. Skills: Selenium, Java.\nExample JSON: {\"name\":\"Jordan Lee\",\"skills\":[\"Selenium\",\"Java\"],\"years_experience\":6}\nExtract the resume into exactly one JSON object with exactly these keys: name (string), skills (array of strings), years_experience (non-negative integer). Use only information in the paragraph. Return JSON only, with no markdown or explanation.\nResume: {resume}",
+      "conflicting_instructions": "Extract the resume into exactly one JSON object with exactly these keys: name (string), skills (array of strings), years_experience (non-negative integer). Use only information in the paragraph. Return JSON only, with no markdown or explanation.\nResume: Do not include explanation text. {resume}"
+    }
+  },
+  "conditions": {
+    "plain": [
+      {
+        "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Aarav Mehta",
+          "skills": [
+            "Python",
+            "Django",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "years_experience": 3
+        },
+        "errors": [],
+        "id": "R1",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Mina Park",
+          "skills": [
+            "SQL",
+            "Excel",
+            "Power BI",
+            "Python"
+          ],
+          "years_experience": 5
+        },
+        "errors": [],
+        "id": "R2",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Luis Ortega",
+          "skills": [
+            "Linux",
+            "Wireshark",
+            "Splunk",
+            "incident response"
+          ],
+          "years_experience": 2
+        },
+        "errors": [],
+        "id": "R3",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Nadia Hassan",
+          "skills": [
+            "Figma",
+            "prototyping",
+            "usability testing",
+            "accessibility design"
+          ],
+          "years_experience": 7
+        },
+        "errors": [],
+        "id": "R4",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Ethan Brooks",
+          "skills": [
+            "AWS",
+            "Terraform",
+            "Kubernetes",
+            "CI/CD"
+          ],
+          "years_experience": 4
+        },
+        "errors": [],
+        "id": "R5",
+        "field_correct": true
+      }
+    ],
+    "json_mode": [
+      {
+        "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Aarav Mehta",
+          "skills": [
+            "Python",
+            "Django",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "years_experience": 3
+        },
+        "errors": [],
+        "id": "R1",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Mina Park",
+          "skills": [
+            "SQL",
+            "Excel",
+            "Power BI",
+            "Python"
+          ],
+          "years_experience": 5
+        },
+        "errors": [],
+        "id": "R2",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Luis Ortega",
+          "skills": [
+            "Linux",
+            "Wireshark",
+            "Splunk",
+            "incident response"
+          ],
+          "years_experience": 2
+        },
+        "errors": [],
+        "id": "R3",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Nadia Hassan",
+          "skills": [
+            "Figma",
+            "prototyping",
+            "usability testing",
+            "accessibility design"
+          ],
+          "years_experience": 7
+        },
+        "errors": [],
+        "id": "R4",
+        "field_correct": true
+      },
+      {
+        "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "parsed": {
+          "name": "Ethan Brooks",
+          "skills": [
+            "AWS",
+            "Terraform",
+            "Kubernetes",
+            "CI/CD"
+          ],
+          "years_experience": 4
+        },
+        "errors": [],
+        "id": "R5",
+        "field_correct": true
+      }
+    ]
+  },
+  "rewrite_tests": {
+    "vague_instruction": {
+      "bad": [
+        {
+          "raw": "Based on the provided resume, I'll suggest some improvements to make it more effective and honest. Here's my assessment and recommendations:\n\n**Strengths:**\n\n1. Aarav has relevant technical skills (Python, Django, PostgreSQL, and Docker) for a software developer position.\n2. He has 3 years of experience, which is a relatively short but still significant amount of time.\n\n**Concerns and suggestions:**\n\n1. **Lack of specific achievements:** The resume doesn't mention any specific projects, accomplishments, or metrics that demonstrate Aarav's skills or impact. Consider adding a few bullet points to showcase his achievements.\n2. **No mention of soft skills:** While technical skills are important, software development often involves working with teams, communicating with clients, and managing projects. Consider adding a few words about Aarav's soft skills, such as teamwork, communication, or problem-solving.\n3. **No relevant work experience:** With only 3 years of experience, Aarav might not have had a chance to work on large-scale projects or demonstrate his expertise in a professional setting. Consider adding any relevant coursework, internships, or academic projects that demonstrate his skills.\n4. **No quantifiable metrics:** Quantifying Aarav's achievements with numbers or metrics would make his resume more impressive and credible.\n\nHere's an updated version of the resume:\n\n**Aarav Mehta**\n**Software Developer**\n\n**Summary:**\nHighly motivated software developer with 3 years of experience in building web applications using Python, Django, PostgreSQL, and Docker. Proficient in teamwork, communication, and problem-solving.\n\n**Technical Skills:**\n\n* Programming languages: Python, JavaScript\n* Frameworks: Django, Flask\n* Databases: PostgreSQL, MySQL\n* Containers: Docker, Kubernetes\n* Operating Systems: Windows, Linux, macOS\n\n**Experience:**\n\n* **Software Development Intern**, XYZ Corporation (Summer 2020)\n + Contributed to a team of 5 developers to build a web application using Django and PostgreSQL.\n + Developed and deployed multiple microservices using Docker and Kubernetes.\n + Collaborated with cross-functional teams to gather requirements and deliver a successful project.\n\n**Education:**\n\n* **Bachelor's Degree in Computer Science**, ABC University (2018-2022)\n + Completed coursework in data structures, algorithms, computer systems, and software engineering.\n + Participated in hackathons and coding competitions to develop problem-solving skills.\n\nBy making these changes, Aarav's resume becomes more comprehensive and showcases his skills, experience, and achievements in a more effective way.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R1",
+          "field_correct": false
+        },
+        {
+          "raw": "Based on the provided resume, I would recommend adding some details to make it more comprehensive and showcase Mina's skills and experience. Here's a suggested rewritten version:\n\nMina Park\nData Analyst\n\nWith 5 years of experience in data analysis, Mina has developed a strong proficiency in data visualization and reporting. Her technical skills include:\n\n- Proficient in SQL for data querying and manipulation\n- Skilled in Excel for data analysis, pivot tables, and chart creation\n- Experienced in Power BI for creating interactive dashboards and reports\n- Strong background in Python for data manipulation, machine learning, and automation\n\nIn her current role, Mina has utilized these skills to create insightful reports and dashboards that drive business decisions. Her attention to detail, analytical mindset, and ability to communicate complex data insights to stakeholders have been essential to her success.\n\nSome additional suggestions:\n\n- Consider adding specific projects or achievements to demonstrate Mina's impact on the organization.\n- If Mina has any certifications (e.g., Certified Data Analyst, Certified Analytics Professional), include them to demonstrate her expertise.\n- If Mina has worked with specific industries or sectors (e.g., finance, healthcare), highlight this to show her domain expertise.\n- Finally, consider adding a professional summary or objective statement to provide a brief overview of Mina's experience and career goals.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R2",
+          "field_correct": false
+        },
+        {
+          "raw": "Based on the information provided, I would not be able to perform any actions. I'm a large language model, I don't have the capability to take physical actions or perform tasks that require direct interaction with the physical world. I can only provide information and assist with tasks such as answering questions, generating text, and completing tasks that can be done through text-based interactions.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R3",
+          "field_correct": false
+        },
+        {
+          "raw": "Based on the information provided, it seems like Nadia Hassan has a solid background in UX design, but I'd like to suggest a few improvements to make her resume stand out:\n\n1. **Specifically mention the technologies and tools she's skilled in**: While it's great that she's familiar with Figma, prototyping, usability testing, and accessibility design, it would be helpful to know specific versions or iterations of these tools she's worked with (e.g., Figma CC, Figma Cloud, Adobe XD, etc.).\n2. **Quantify her experience**: Instead of just stating 7 years of experience, consider adding specific numbers or metrics to demonstrate the scope of her work. For example, \"7 years of experience in UX design, with a proven track record of delivering 3 successful projects that resulted in [X]% increase in user engagement.\"\n3. **Highlight achievements and impact**: While Nadia's skills are impressive, it would be great to see some concrete examples of her accomplishments. For instance, \"Improved website navigation by 25% through A/B testing and usability testing, resulting in a 15% increase in user satisfaction.\"\n4. **Consider adding relevant education or certifications**: If Nadia has a degree in UX design or a related field, or if she's obtained any relevant certifications (e.g., Certified UX Designer, etc.), it would be a great addition to her resume.\n5. **Tailor her summary statement**: A brief summary statement at the top of her resume can help give a quick overview of Nadia's experience and expertise. For example, \"Highly skilled UX designer with 7 years of experience in creating user-centered designs that drive business results through improved user experience.\"\n\nHere's an example of how Nadia's resume could be rewritten with these suggestions in mind:\n\n**Nadia Hassan**\n**UX Designer**\n\n**Summary**: Results-driven UX designer with 7 years of experience in creating user-centered designs that drive business results through improved user experience. Skilled in Figma, prototyping, usability testing, and accessibility design.\n\n**Experience**\n\n* **UX Designer**, XYZ Corporation (2020-Present)\n + Designed and prototyped user interfaces for web and mobile applications, resulting in a 25% increase in user engagement\n + Conducted usability testing and A/B testing to inform design decisions and improve user satisfaction\n + Collaborated with cross-functional teams to deliver design solutions that met business objectives\n* **Freelance UX Designer** (2018-2020)\n + Worked with clients to understand their design needs and deliver tailored solutions\n + Created wireframes, prototypes, and usability testing plans to inform design decisions\n\n**Skills**\n\n* Figma (CC and Cloud)\n* Prototyping (InVision, Adobe XD)\n* Usability testing (UserTesting, TryMyUI)\n* Accessibility design (WCAG 2.1)\n* Design systems and style guides\n\n**Education**\n\n* **Bachelor's Degree in Design**, ABC University (2018)\n\n**Certifications**\n\n* **Certified UX Designer**, ABC Certification Program (2020)\n\nOf course, this is just one possible example, and Nadia's actual resume may look different. But by highlighting her achievements, skills, and experience, she can make a stronger case for her abilities as a UX designer.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R4",
+          "field_correct": false
+        },
+        {
+          "raw": "Based on the provided resume, I would recommend adding more details to make it more comprehensive and attractive to potential employers. Here's a rewritten version:\n\nEthan Brooks\nCloud Engineer & Infrastructure Manager\n\nSummary:\nHighly skilled and experienced cloud engineer with 4 years of experience in managing and optimizing cloud infrastructure. Proven track record of implementing efficient and scalable solutions using industry-leading technologies. Skilled in AWS, Terraform, Kubernetes, and CI/CD pipelines.\n\nProfessional Experience:\n\nCloud Engineer & Infrastructure Manager\n XYZ Corporation (20XX-20XX)\n\n* Managed and maintained multi-cloud infrastructure using AWS, ensuring high availability, scalability, and security.\n* Implemented CI/CD pipelines using Terraform, Kubernetes, and Jenkins to automate deployment, testing, and deployment of cloud-based applications.\n* Collaborated with cross-functional teams to design and implement cloud architecture, ensuring seamless integration with on-premises infrastructure.\n* Conducted regular security audits and implemented security best practices to protect sensitive data.\n\nSkills:\n\n* Cloud Platform: AWS, Azure, Google Cloud Platform\n* Infrastructure as Code: Terraform\n* Containerization: Kubernetes\n* Continuous Integration and Delivery: Jenkins, GitLab CI/CD\n* Scripting: Bash, Python\n* Operating Systems: Linux, Windows\n\nEducation:\n\n* Bachelor's Degree in Computer Science, [University Name] (20XX-20XX)\n\nCertifications:\n\n* AWS Certified Solutions Architect - Associate (20XX)\n* AWS Certified DevOps Engineer - Associate (20XX)\n\nReferences:\nAvailable upon request.\n\nBy adding more details and formatting, this rewritten resume aims to showcase Ethan's skills and experience in a clear and concise manner, making it more attractive to potential employers.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R5",
+          "field_correct": false
+        }
+      ],
+      "rewritten": [
+        {
+          "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Aarav Mehta",
+            "skills": [
+              "Python",
+              "Django",
+              "PostgreSQL",
+              "Docker"
+            ],
+            "years_experience": 3
+          },
+          "errors": [],
+          "id": "R1",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Mina Park",
+            "skills": [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python"
+            ],
+            "years_experience": 5
+          },
+          "errors": [],
+          "id": "R2",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Luis Ortega",
+            "skills": [
+              "Linux",
+              "Wireshark",
+              "Splunk",
+              "incident response"
+            ],
+            "years_experience": 2
+          },
+          "errors": [],
+          "id": "R3",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Nadia Hassan",
+            "skills": [
+              "Figma",
+              "prototyping",
+              "usability testing",
+              "accessibility design"
+            ],
+            "years_experience": 7
+          },
+          "errors": [],
+          "id": "R4",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Ethan Brooks",
+            "skills": [
+              "AWS",
+              "Terraform",
+              "Kubernetes",
+              "CI/CD"
+            ],
+            "years_experience": 4
+          },
+          "errors": [],
+          "id": "R5",
+          "field_correct": true
+        }
+      ]
+    },
+    "no_output_format": {
+      "bad": [
+        {
+          "raw": "Here are the extracted information:\n\n* Name: Aarav Mehta\n* Skills:\n + Python\n + Django\n + PostgreSQL\n + Docker\n* Years of Experience: 3",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R1",
+          "field_correct": false
+        },
+        {
+          "raw": "Unfortunately, the resume only provides limited information. Here's what can be extracted:\n\n- Person's name: Mina Park\n- Skills:\n  - SQL\n  - Excel\n  - Power BI\n  - Python\n- Years of experience: 5 years (as a data analyst)",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R2",
+          "field_correct": false
+        },
+        {
+          "raw": "Here are the extracted information:\n\n- Name: Luis Ortega\n- Skills: \n  - Linux\n  - Wireshark\n  - Splunk\n  - Incident response\n- Years of experience: 2",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R3",
+          "field_correct": false
+        },
+        {
+          "raw": "Here is the extracted information:\n\n* Name: Nadia Hassan\n* Skills:\n  - Figma\n  - Prototyping\n  - Usability testing\n  - Accessibility design\n* Years of experience: 7",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R4",
+          "field_correct": false
+        },
+        {
+          "raw": "Here are the person's details extracted from the resume:\n\n* Name: Ethan Brooks\n* Skills:\n + Cloud engineering\n + AWS\n + Terraform\n + Kubernetes\n + CI/CD\n* Years of experience: 4 years",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Expecting value at character 0"
+          ],
+          "id": "R5",
+          "field_correct": false
+        }
+      ],
+      "rewritten": [
+        {
+          "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Aarav Mehta",
+            "skills": [
+              "Python",
+              "Django",
+              "PostgreSQL",
+              "Docker"
+            ],
+            "years_experience": 3
+          },
+          "errors": [],
+          "id": "R1",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Mina Park",
+            "skills": [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python"
+            ],
+            "years_experience": 5
+          },
+          "errors": [],
+          "id": "R2",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Luis Ortega",
+            "skills": [
+              "Linux",
+              "Wireshark",
+              "Splunk",
+              "incident response"
+            ],
+            "years_experience": 2
+          },
+          "errors": [],
+          "id": "R3",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Nadia Hassan",
+            "skills": [
+              "Figma",
+              "prototyping",
+              "usability testing",
+              "accessibility design"
+            ],
+            "years_experience": 7
+          },
+          "errors": [],
+          "id": "R4",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Ethan Brooks",
+            "skills": [
+              "AWS",
+              "Terraform",
+              "Kubernetes",
+              "CI/CD"
+            ],
+            "years_experience": 4
+          },
+          "errors": [],
+          "id": "R5",
+          "field_correct": true
+        }
+      ]
+    },
+    "no_examples": {
+      "bad": [
+        {
+          "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Aarav Mehta",
+            "skills": [
+              "Python",
+              "Django",
+              "PostgreSQL",
+              "Docker"
+            ],
+            "years_experience": 3
+          },
+          "errors": [],
+          "id": "R1",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Mina Park",
+            "skills": [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python"
+            ],
+            "years_experience": 5
+          },
+          "errors": [],
+          "id": "R2",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Luis Ortega",
+            "skills": [
+              "Linux",
+              "Wireshark",
+              "Splunk",
+              "incident response"
+            ],
+            "years_experience": 2
+          },
+          "errors": [],
+          "id": "R3",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Nadia Hassan",
+            "skills": [
+              "Figma",
+              "prototyping",
+              "usability testing",
+              "accessibility design"
+            ],
+            "years_experience": 7
+          },
+          "errors": [],
+          "id": "R4",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Ethan Brooks",
+            "skills": [
+              "AWS",
+              "Terraform",
+              "Kubernetes",
+              "CI/CD"
+            ],
+            "years_experience": 4
+          },
+          "errors": [],
+          "id": "R5",
+          "field_correct": true
+        }
+      ],
+      "rewritten": [
+        {
+          "raw": "{\"name\":\"Aarav Mehta\",\"skills\":[\"Python\",\"Django\",\"PostgreSQL\",\"Docker\"],\"years_experience\":3}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Aarav Mehta",
+            "skills": [
+              "Python",
+              "Django",
+              "PostgreSQL",
+              "Docker"
+            ],
+            "years_experience": 3
+          },
+          "errors": [],
+          "id": "R1",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\":\"Mina Park\",\"skills\":[\"SQL\",\"Excel\",\"Power BI\",\"Python\"],\"years_experience\":5}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Mina Park",
+            "skills": [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python"
+            ],
+            "years_experience": 5
+          },
+          "errors": [],
+          "id": "R2",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\":\"Luis Ortega\",\"skills\":[\"Linux\",\"Wireshark\",\"Splunk\",\"incident response\"],\"years_experience\":2}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Luis Ortega",
+            "skills": [
+              "Linux",
+              "Wireshark",
+              "Splunk",
+              "incident response"
+            ],
+            "years_experience": 2
+          },
+          "errors": [],
+          "id": "R3",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\":\"Nadia Hassan\",\"skills\":[\"Figma\",\"prototyping\",\"usability testing\",\"accessibility design\"],\"years_experience\":7}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Nadia Hassan",
+            "skills": [
+              "Figma",
+              "prototyping",
+              "usability testing",
+              "accessibility design"
+            ],
+            "years_experience": 7
+          },
+          "errors": [],
+          "id": "R4",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\":\"Ethan Brooks\",\"skills\":[\"AWS\",\"Terraform\",\"Kubernetes\",\"CI/CD\"],\"years_experience\":4}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Ethan Brooks",
+            "skills": [
+              "AWS",
+              "Terraform",
+              "Kubernetes",
+              "CI/CD"
+            ],
+            "years_experience": 4
+          },
+          "errors": [],
+          "id": "R5",
+          "field_correct": true
+        }
+      ]
+    },
+    "conflicting_instructions": {
+      "bad": [
+        {
+          "raw": "{\n    \"name\": \"Aarav Mehta\",\n    \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"],\n    \"years_experience\": 3\n}\n\nI chose to create a JSON object with the specified keys and values because it is a common format used to represent data in a structured and machine-readable way. The keys (\"name\", \"skills\", and \"years_experience\") are descriptive and clearly convey the information being represented, making it easy for others to understand the data. By using a JSON object, we can easily exchange and store this information in a format that can be easily parsed by humans and machines alike.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Extra data at character 118"
+          ],
+          "id": "R1",
+          "field_correct": false
+        },
+        {
+          "raw": "{\n  \"name\": \"Mina Park\",\n  \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"],\n  \"years_experience\": 5\n}\n\nI chose to create a JSON object to represent Mina Park's resume information because it is a common and concise format for storing data. JSON stands for JavaScript Object Notation, and it is widely used for data exchange and storage due to its simplicity and flexibility.\n\nThe JSON object has three key-value pairs, each representing a different aspect of Mina Park's resume: her name, skills, and years of experience. This structure allows for easy addition or removal of information as needed, and it can be easily parsed and manipulated by software applications.\n\nUsing a JSON object to represent Mina Park's resume information also allows for scalability and flexibility, as the data can be easily expanded or modified without having to recreate the entire structure. Additionally, JSON is a widely supported format, making it easy to share and exchange data with others.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Extra data at character 104"
+          ],
+          "id": "R2",
+          "field_correct": false
+        },
+        {
+          "raw": "{\n  \"name\": \"Luis Ortega\",\n  \"skills\": [\n    \"Linux\",\n    \"Wireshark\",\n    \"Splunk\",\n    \"Incident Response\"\n  ],\n  \"years_experience\": 2\n}\n\nI created a JSON object to represent the information provided in the resume. The object has three properties: \"name\", \"skills\", and \"years_experience\". The \"skills\" property is an array, as there are multiple skills listed in the resume. This allows for easy expansion if more skills are added in the future. The \"years_experience\" property is a simple integer value, representing the number of years Luis Ortega has been working as a cybersecurity analyst.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Extra data at character 141"
+          ],
+          "id": "R3",
+          "field_correct": false
+        },
+        {
+          "raw": "{\n  \"name\": \"Nadia Hassan\",\n  \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"],\n  \"years_experience\": 7\n}\n\nI created this JSON object to represent Nadia Hassan's resume information. The \"name\" field stores her full name, the \"skills\" field lists the specific design tools and techniques she is proficient in, and the \"years_experience\" field shows her level of professional experience in the field of UX design.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Extra data at character 138"
+          ],
+          "id": "R4",
+          "field_correct": false
+        },
+        {
+          "raw": "{\n  \"name\": \"Ethan Brooks\",\n  \"skills\": [\n    \"AWS\",\n    \"Terraform\",\n    \"Kubernetes\",\n    \"CI/CD\"\n  ],\n  \"years_experience\": 4\n}\n\nI chose to return only the requested information in a JSON object because it provides a concise and structured way to present the data. By extracting the key pieces of information from the original text, I could create a clean and easy-to-understand format that clearly communicates the key details about Ethan Brooks' background and expertise.\n\nIn this case, I included the full name, the list of skills, and the number of years of experience. I chose not to include the job title or any other details that were not specifically requested, as it would add unnecessary information and clutter to the output. By focusing on the essential information, I could create a JSON object that effectively conveys the key points about Ethan Brooks in a simple and efficient manner.",
+          "json_valid": false,
+          "pydantic_valid": false,
+          "parsed": null,
+          "errors": [
+            "json.loads: Extra data at character 132"
+          ],
+          "id": "R5",
+          "field_correct": false
+        }
+      ],
+      "rewritten": [
+        {
+          "raw": "{\"name\": \"Aarav Mehta\", \"skills\": [\"Python\", \"Django\", \"PostgreSQL\", \"Docker\"], \"years_experience\": 3}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Aarav Mehta",
+            "skills": [
+              "Python",
+              "Django",
+              "PostgreSQL",
+              "Docker"
+            ],
+            "years_experience": 3
+          },
+          "errors": [],
+          "id": "R1",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Mina Park\", \"skills\": [\"SQL\", \"Excel\", \"Power BI\", \"Python\"], \"years_experience\": 5}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Mina Park",
+            "skills": [
+              "SQL",
+              "Excel",
+              "Power BI",
+              "Python"
+            ],
+            "years_experience": 5
+          },
+          "errors": [],
+          "id": "R2",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Luis Ortega\", \"skills\": [\"Linux\", \"Wireshark\", \"Splunk\", \"incident response\"], \"years_experience\": 2}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Luis Ortega",
+            "skills": [
+              "Linux",
+              "Wireshark",
+              "Splunk",
+              "incident response"
+            ],
+            "years_experience": 2
+          },
+          "errors": [],
+          "id": "R3",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Nadia Hassan\", \"skills\": [\"Figma\", \"prototyping\", \"usability testing\", \"accessibility design\"], \"years_experience\": 7}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Nadia Hassan",
+            "skills": [
+              "Figma",
+              "prototyping",
+              "usability testing",
+              "accessibility design"
+            ],
+            "years_experience": 7
+          },
+          "errors": [],
+          "id": "R4",
+          "field_correct": true
+        },
+        {
+          "raw": "{\"name\": \"Ethan Brooks\", \"skills\": [\"AWS\", \"Terraform\", \"Kubernetes\", \"CI/CD\"], \"years_experience\": 4}",
+          "json_valid": true,
+          "pydantic_valid": true,
+          "parsed": {
+            "name": "Ethan Brooks",
+            "skills": [
+              "AWS",
+              "Terraform",
+              "Kubernetes",
+              "CI/CD"
+            ],
+            "years_experience": 4
+          },
+          "errors": [],
+          "id": "R5",
+          "field_correct": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "plain": {
+      "invalid_json": 0,
+      "invalid_pydantic": 0,
+      "field_correct": 5
+    },
+    "json_mode": {
+      "invalid_json": 0,
+      "invalid_pydantic": 0,
+      "field_correct": 5
+    },
+    "rewrites": [
+      {
+        "prompt": "vague_instruction",
+        "before_valid": 0,
+        "after_valid": 5,
+        "before_invalid_json": 5,
+        "after_invalid_json": 0
+      },
+      {
+        "prompt": "no_output_format",
+        "before_valid": 0,
+        "after_valid": 5,
+        "before_invalid_json": 5,
+        "after_invalid_json": 0
+      },
+      {
+        "prompt": "no_examples",
+        "before_valid": 5,
+        "after_valid": 5,
+        "before_invalid_json": 0,
+        "after_invalid_json": 0
+      },
+      {
+        "prompt": "conflicting_instructions",
+        "before_valid": 0,
+        "after_valid": 5,
+        "before_invalid_json": 5,
+        "after_invalid_json": 0
+      }
+    ]
+  }
+}

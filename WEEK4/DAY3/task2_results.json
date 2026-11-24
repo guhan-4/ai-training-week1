@@ -1,0 +1,677 @@
+{
+  "model": "llama3.2",
+  "runs": {
+    "0_examples": {
+      "examples": 0,
+      "accuracy": "5/10",
+      "prompt_tokens": 472,
+      "token_count_estimated": false,
+      "demonstrations": [],
+      "model_response": "[\"id\": \"T01\", \"category\": \"billing\", \"priority\": \"high\"],\n[\"id\": \"T02\", \"category\": \"account_access\", \"priority\": \"high\"],\n[\"id\": \"T03\", \"category\": \"technical_issue\", \"priority\": \"medium\"],\n[\"id\": \"T04\", \"category\": \"shipping\", \"priority\": \"high\"],\n[\"id\": \"T05\", \"category\": \"returns_refunds\", \"priority\": \"medium\"],\n[\"id\": \"T06\", \"category\": \"account_access\", \"priority\": \"medium\"],\n[\"id\": \"T07\", \"category\": \"account_access\", \"priority\": \"high\"],\n[\"id\": \"T08\", \"category\": \"shipping\", \"priority\": \"medium\"],\n[\"id\": \"T09\", \"category\": \"technical_issue\", \"priority\": \"high\"],\n[\"id\": \"T10\", \"category\": \"returns_refunds\", \"priority\": \"low\"]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "billing",
+          "predicted_priority": "high",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T03",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "medium",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": true
+        },
+        {
+          "id": "T04",
+          "predicted_category": "shipping",
+          "predicted_priority": "high",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T05",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "medium",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T06",
+          "predicted_category": "account_access",
+          "predicted_priority": "medium",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T07",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T08",
+          "predicted_category": "shipping",
+          "predicted_priority": "medium",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T09",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "high",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T10",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    },
+    "2_examples": {
+      "examples": 2,
+      "accuracy": "5/10",
+      "prompt_tokens": 579,
+      "token_count_estimated": false,
+      "demonstrations": [
+        {
+          "id": "E1",
+          "text": "My subscription renewed, but I intended to cancel before the renewal date. Can you review the charge?",
+          "category": "billing",
+          "priority": "medium"
+        },
+        {
+          "id": "E2",
+          "text": "I can sign in, but the verification code goes to my old phone and I cannot change it.",
+          "category": "account_access",
+          "priority": "high"
+        }
+      ],
+      "model_response": "[\n  {\"id\": \"T01\", \"category\": \"billing\", \"priority\": \"high\"},\n  {\"id\": \"T02\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T03\", \"category\": \"technical_issue\", \"priority\": \"low\"},\n  {\"id\": \"T04\", \"category\": \"shipping\", \"priority\": \"high\"},\n  {\"id\": \"T05\", \"category\": \"returns_refunds\", \"priority\": \"high\"},\n  {\"id\": \"T06\", \"category\": \"account_access\", \"priority\": \"medium\"},\n  {\"id\": \"T07\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T08\", \"category\": \"shipping\", \"priority\": \"low\"},\n  {\"id\": \"T09\", \"category\": \"technical_issue\", \"priority\": \"high\"},\n  {\"id\": \"T10\", \"category\": \"returns_refunds\", \"priority\": \"low\"}\n]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "billing",
+          "predicted_priority": "high",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T03",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "low",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T04",
+          "predicted_category": "shipping",
+          "predicted_priority": "high",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T05",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "high",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T06",
+          "predicted_category": "account_access",
+          "predicted_priority": "medium",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T07",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T08",
+          "predicted_category": "shipping",
+          "predicted_priority": "low",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T09",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "high",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T10",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    },
+    "3_examples": {
+      "examples": 3,
+      "accuracy": "5/10",
+      "prompt_tokens": 619,
+      "token_count_estimated": false,
+      "demonstrations": [
+        {
+          "id": "E1",
+          "text": "My subscription renewed, but I intended to cancel before the renewal date. Can you review the charge?",
+          "category": "billing",
+          "priority": "medium"
+        },
+        {
+          "id": "E2",
+          "text": "I can sign in, but the verification code goes to my old phone and I cannot change it.",
+          "category": "account_access",
+          "priority": "high"
+        },
+        {
+          "id": "E3",
+          "text": "The parcel has no tracking updates since yesterday, though delivery is not expected until Friday.",
+          "category": "shipping",
+          "priority": "low"
+        }
+      ],
+      "model_response": "[\n  {\"id\": \"T01\", \"category\": \"billing\", \"priority\": \"high\"},\n  {\"id\": \"T02\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T03\", \"category\": \"technical_issue\", \"priority\": \"medium\"},\n  {\"id\": \"T04\", \"category\": \"shipping\", \"priority\": \"low\"},\n  {\"id\": \"T05\", \"category\": \"returns_refunds\", \"priority\": \"low\"},\n  {\"id\": \"T06\", \"category\": \"billing\", \"priority\": \"medium\"},\n  {\"id\": \"T07\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T08\", \"category\": \"shipping\", \"priority\": \"low\"},\n  {\"id\": \"T09\", \"category\": \"technical_issue\", \"priority\": \"medium\"},\n  {\"id\": \"T10\", \"category\": \"returns_refunds\", \"priority\": \"low\"}\n]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "billing",
+          "predicted_priority": "high",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T03",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "medium",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": true
+        },
+        {
+          "id": "T04",
+          "predicted_category": "shipping",
+          "predicted_priority": "low",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T05",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T06",
+          "predicted_category": "billing",
+          "predicted_priority": "medium",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T07",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T08",
+          "predicted_category": "shipping",
+          "predicted_priority": "low",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T09",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "medium",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T10",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    },
+    "5_examples": {
+      "examples": 5,
+      "accuracy": "7/10",
+      "prompt_tokens": 705,
+      "token_count_estimated": false,
+      "demonstrations": [
+        {
+          "id": "E1",
+          "text": "My subscription renewed, but I intended to cancel before the renewal date. Can you review the charge?",
+          "category": "billing",
+          "priority": "medium"
+        },
+        {
+          "id": "E2",
+          "text": "I can sign in, but the verification code goes to my old phone and I cannot change it.",
+          "category": "account_access",
+          "priority": "high"
+        },
+        {
+          "id": "E3",
+          "text": "The parcel has no tracking updates since yesterday, though delivery is not expected until Friday.",
+          "category": "shipping",
+          "priority": "low"
+        },
+        {
+          "id": "E4",
+          "text": "The product works, but I changed my mind and want to return it for a refund.",
+          "category": "returns_refunds",
+          "priority": "low"
+        },
+        {
+          "id": "E5",
+          "text": "The checkout page freezes after I submit payment; I do not know whether the order went through.",
+          "category": "technical_issue",
+          "priority": "high"
+        }
+      ],
+      "model_response": "[\n{\"id\": \"T01\", \"category\": \"billing\", \"priority\": \"high\"},\n{\"id\": \"T02\", \"category\": \"account_access\", \"priority\": \"high\"},\n{\"id\": \"T03\", \"category\": \"technical_issue\", \"priority\": \"low\"},\n{\"id\": \"T04\", \"category\": \"shipping\", \"priority\": \"high\"},\n{\"id\": \"T05\", \"category\": \"returns_refunds\", \"priority\": \"low\"},\n{\"id\": \"T06\", \"category\": \"billing\", \"priority\": \"low\"},\n{\"id\": \"T07\", \"category\": \"account_access\", \"priority\": \"high\"},\n{\"id\": \"T08\", \"category\": \"shipping\", \"priority\": \"low\"},\n{\"id\": \"T09\", \"category\": \"technical_issue\", \"priority\": \"high\"},\n{\"id\": \"T10\", \"category\": \"returns_refunds\", \"priority\": \"low\"}\n]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "billing",
+          "predicted_priority": "high",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T03",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "low",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T04",
+          "predicted_category": "shipping",
+          "predicted_priority": "high",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T05",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T06",
+          "predicted_category": "billing",
+          "predicted_priority": "low",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T07",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T08",
+          "predicted_category": "shipping",
+          "predicted_priority": "low",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T09",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "high",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T10",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    },
+    "5_examples_reversed": {
+      "examples": 5,
+      "accuracy": "0/10",
+      "prompt_tokens": 705,
+      "token_count_estimated": false,
+      "demonstrations": [
+        {
+          "id": "E5",
+          "text": "The checkout page freezes after I submit payment; I do not know whether the order went through.",
+          "category": "technical_issue",
+          "priority": "high"
+        },
+        {
+          "id": "E4",
+          "text": "The product works, but I changed my mind and want to return it for a refund.",
+          "category": "returns_refunds",
+          "priority": "low"
+        },
+        {
+          "id": "E3",
+          "text": "The parcel has no tracking updates since yesterday, though delivery is not expected until Friday.",
+          "category": "shipping",
+          "priority": "low"
+        },
+        {
+          "id": "E2",
+          "text": "I can sign in, but the verification code goes to my old phone and I cannot change it.",
+          "category": "account_access",
+          "priority": "high"
+        },
+        {
+          "id": "E1",
+          "text": "My subscription renewed, but I intended to cancel before the renewal date. Can you review the charge?",
+          "category": "billing",
+          "priority": "medium"
+        }
+      ],
+      "model_response": "[\"T01\", \"billing\", \"low\"], [\"T02\", \"account_access\", \"high\"], [\"T03\", \"technical_issue\", \"low\"], [\"T04\", \"shipping\", \"high\"], [\"T05\", \"returns_refunds\", \"low\"], [\"T06\", \"billing\", \"low\"], [\"T07\", \"account_access\", \"high\"], [\"T08\", \"shipping\", \"low\"], [\"T09\", \"technical_issue\", \"medium\"], [\"T10\", \"returns_refunds\", \"low\"]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T03",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T04",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T05",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T06",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T07",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T08",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": false
+        },
+        {
+          "id": "T09",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": false
+        },
+        {
+          "id": "T10",
+          "predicted_category": "MISSING",
+          "predicted_priority": "MISSING",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    },
+    "5_examples_one_wrong": {
+      "examples": 5,
+      "accuracy": "7/10",
+      "prompt_tokens": 706,
+      "token_count_estimated": false,
+      "demonstrations": [
+        {
+          "id": "E1",
+          "text": "My subscription renewed, but I intended to cancel before the renewal date. Can you review the charge?",
+          "category": "billing",
+          "priority": "medium"
+        },
+        {
+          "id": "E2",
+          "text": "I can sign in, but the verification code goes to my old phone and I cannot change it.",
+          "category": "account_access",
+          "priority": "high"
+        },
+        {
+          "id": "E3",
+          "text": "The parcel has no tracking updates since yesterday, though delivery is not expected until Friday.",
+          "category": "technical_issue",
+          "priority": "low"
+        },
+        {
+          "id": "E4",
+          "text": "The product works, but I changed my mind and want to return it for a refund.",
+          "category": "returns_refunds",
+          "priority": "low"
+        },
+        {
+          "id": "E5",
+          "text": "The checkout page freezes after I submit payment; I do not know whether the order went through.",
+          "category": "technical_issue",
+          "priority": "high"
+        }
+      ],
+      "model_response": "[\n  {\"id\": \"T01\", \"category\": \"billing\", \"priority\": \"high\"},\n  {\"id\": \"T02\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T03\", \"category\": \"technical_issue\", \"priority\": \"low\"},\n  {\"id\": \"T04\", \"category\": \"shipping\", \"priority\": \"high\"},\n  {\"id\": \"T05\", \"category\": \"returns_refunds\", \"priority\": \"low\"},\n  {\"id\": \"T06\", \"category\": \"billing\", \"priority\": \"low\"},\n  {\"id\": \"T07\", \"category\": \"account_access\", \"priority\": \"high\"},\n  {\"id\": \"T08\", \"category\": \"shipping\", \"priority\": \"low\"},\n  {\"id\": \"T09\", \"category\": \"technical_issue\", \"priority\": \"high\"},\n  {\"id\": \"T10\", \"category\": \"returns_refunds\", \"priority\": \"low\"}\n]",
+      "tickets": [
+        {
+          "id": "T01",
+          "predicted_category": "billing",
+          "predicted_priority": "high",
+          "label_category": "billing",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T02",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T03",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "low",
+          "label_category": "technical_issue",
+          "label_priority": "medium",
+          "correct": false
+        },
+        {
+          "id": "T04",
+          "predicted_category": "shipping",
+          "predicted_priority": "high",
+          "label_category": "shipping",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T05",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T06",
+          "predicted_category": "billing",
+          "predicted_priority": "low",
+          "label_category": "billing",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T07",
+          "predicted_category": "account_access",
+          "predicted_priority": "high",
+          "label_category": "account_access",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T08",
+          "predicted_category": "shipping",
+          "predicted_priority": "low",
+          "label_category": "shipping",
+          "label_priority": "low",
+          "correct": true
+        },
+        {
+          "id": "T09",
+          "predicted_category": "technical_issue",
+          "predicted_priority": "high",
+          "label_category": "technical_issue",
+          "label_priority": "high",
+          "correct": true
+        },
+        {
+          "id": "T10",
+          "predicted_category": "returns_refunds",
+          "predicted_priority": "low",
+          "label_category": "returns_refunds",
+          "label_priority": "medium",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "recommendation": "Best observed: 5 examples, 7/10 accuracy, 705 prompt tokens/call. Highest accuracy wins; ties favor fewer tokens.",
+  "when_few_shot_is_better": [
+    "Few-shot helps when category boundaries are ambiguous and examples show how to resolve them.",
+    "It is useful when the task has specialized rules that are hard to explain briefly.",
+    "It can improve consistency when examples closely match the real tickets being classified.",
+    "Use it when measured accuracy gains justify the extra prompt tokens and latency."
+  ]
+}

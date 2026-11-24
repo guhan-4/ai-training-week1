@@ -1,0 +1,32 @@
+{
+  "model": "llama3.2",
+  "temperature": 0,
+  "max_attempts": 3,
+  "results": {
+    "messy_resume": {
+      "status": "failure",
+      "attempts": 3,
+      "message": "Resume output failed validation after 3 attempts.",
+      "validation_errors": [
+        "Input should be less than or equal to 50",
+        "Input should be a valid array",
+        "Input should be a valid array",
+        "Input should be a valid array"
+      ],
+      "data": null
+    },
+    "empty_resume": {
+      "status": "failure",
+      "attempts": 3,
+      "message": "Resume output failed validation after 3 attempts.",
+      "validation_errors": [
+        "List should have at least 1 item after validation, not 0",
+        "Input should be a valid array",
+        "Input should be a valid array",
+        "Input should be a valid array"
+      ],
+      "data": null
+    }
+  },
+  "attempt_log": "C:\\Users\\Lenovo\\Desktop\\Python\\attempt_log.jsonl"
+}

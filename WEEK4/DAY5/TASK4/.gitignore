@@ -1,0 +1,5 @@
+.env
+__pycache__/
+.pytest_cache/
+.coverage
+TASK3_evaluation_checkpoint.json

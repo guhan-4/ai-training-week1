@@ -1,0 +1,1216 @@
+{
+  "model": "llama3.2",
+  "temperature": 0,
+  "jobs": {
+    "Python Developer": {
+      "description": "Build and maintain Python web services, APIs, tests, and data integrations.",
+      "required_skills": [
+        "Python",
+        "Git",
+        "SQL",
+        "REST APIs",
+        "automated testing"
+      ],
+      "preferred_skills": [
+        "Django",
+        "Docker"
+      ]
+    },
+    "Data Analyst": {
+      "description": "Query, clean, analyze, and communicate business data using spreadsheets and visualizations.",
+      "required_skills": [
+        "SQL",
+        "Excel",
+        "Python",
+        "data visualization",
+        "statistics"
+      ],
+      "preferred_skills": [
+        "Power BI",
+        "Tableau"
+      ]
+    }
+  },
+  "rankings": {
+    "Python Developer": [
+      {
+        "candidate_id": "resume_02.pdf",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": 40,
+          "matched_skills": [
+            "Python",
+            "SQL"
+          ],
+          "missing_skills": [
+            "Git",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "Candidate has matched skills for Python and SQL, but is missing Git, REST APIs, and automated testing.",
+          "model_score": 80,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "run2": {
+          "run": 2,
+          "score": 40,
+          "matched_skills": [
+            "Python",
+            "SQL"
+          ],
+          "missing_skills": [
+            "Git",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "Candidate has matched skills for Python and SQL, but is missing Git, REST APIs, and automated testing.",
+          "model_score": 80,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "average_score": 40.0,
+        "consistent": true,
+        "rank": 1
+      },
+      {
+        "candidate_id": "resume_01.pdf",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": 20,
+          "matched_skills": [
+            "Python"
+          ],
+          "missing_skills": [
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "Candidate has Python, but is missing other required skills.",
+          "model_score": 60,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "run2": {
+          "run": 2,
+          "score": 20,
+          "matched_skills": [
+            "Python"
+          ],
+          "missing_skills": [
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "Candidate has Python, but is missing other required skills.",
+          "model_score": 60,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "average_score": 20.0,
+        "consistent": true,
+        "rank": 2
+      },
+      {
+        "candidate_id": "resume_03.pdf",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": 0,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "No skills match required skills exactly.",
+          "error": null
+        },
+        "run2": {
+          "run": 2,
+          "score": 0,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "No skills match required skills exactly.",
+          "error": null
+        },
+        "average_score": 0.0,
+        "consistent": true,
+        "rank": 3
+      },
+      {
+        "candidate_id": "resume_07.txt",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": 0,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "No required skills matched.",
+          "error": null
+        },
+        "average_score": 0.0,
+        "consistent": false,
+        "rank": 4
+      },
+      {
+        "candidate_id": "resume_04.pdf",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 5
+      },
+      {
+        "candidate_id": "resume_05.txt",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 6
+      },
+      {
+        "candidate_id": "resume_06.txt",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 7
+      },
+      {
+        "candidate_id": "scanned.pdf",
+        "job": "Python Developer",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "Python",
+            "Git",
+            "SQL",
+            "REST APIs",
+            "automated testing"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 8
+      }
+    ],
+    "Data Analyst": [
+      {
+        "candidate_id": "resume_02.pdf",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": 60,
+          "matched_skills": [
+            "SQL",
+            "Excel",
+            "Python"
+          ],
+          "missing_skills": [
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "Candidate has all required skills, but is missing data visualization and statistics.",
+          "model_score": 80,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "run2": {
+          "run": 2,
+          "score": 60,
+          "matched_skills": [
+            "SQL",
+            "Excel",
+            "Python"
+          ],
+          "missing_skills": [
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "Candidate has all required skills, but is missing data visualization and statistics.",
+          "model_score": 80,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "average_score": 60.0,
+        "consistent": true,
+        "rank": 1
+      },
+      {
+        "candidate_id": "resume_01.pdf",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": 20,
+          "matched_skills": [
+            "Python"
+          ],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "Candidate has Python, but is missing SQL, Excel, data visualization, and statistics.",
+          "model_score": 60,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "run2": {
+          "run": 2,
+          "score": 20,
+          "matched_skills": [
+            "Python"
+          ],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "Candidate has Python, but is missing SQL, Excel, data visualization, and statistics.",
+          "model_score": 60,
+          "score_note": "Corrected score using the stated required-skill formula.",
+          "error": null
+        },
+        "average_score": 20.0,
+        "consistent": true,
+        "rank": 2
+      },
+      {
+        "candidate_id": "resume_03.pdf",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 3
+      },
+      {
+        "candidate_id": "resume_04.pdf",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 4
+      },
+      {
+        "candidate_id": "resume_05.txt",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 5
+      },
+      {
+        "candidate_id": "resume_06.txt",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 6
+      },
+      {
+        "candidate_id": "resume_07.txt",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 7
+      },
+      {
+        "candidate_id": "scanned.pdf",
+        "job": "Data Analyst",
+        "run1": {
+          "run": 1,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "run2": {
+          "run": 2,
+          "score": null,
+          "matched_skills": [],
+          "missing_skills": [
+            "SQL",
+            "Excel",
+            "Python",
+            "data visualization",
+            "statistics"
+          ],
+          "reasoning": "",
+          "error": "matched/missing skills must be disjoint subsets of required_skills"
+        },
+        "average_score": null,
+        "consistent": false,
+        "rank": 8
+      }
+    ]
+  },
+  "pair_results": [
+    {
+      "candidate_id": "resume_01.pdf",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": 20,
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "Candidate has Python, but is missing other required skills.",
+        "model_score": 60,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "run2": {
+        "run": 2,
+        "score": 20,
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "Candidate has Python, but is missing other required skills.",
+        "model_score": 60,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "average_score": 20.0,
+      "consistent": true,
+      "rank": 2
+    },
+    {
+      "candidate_id": "resume_02.pdf",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": 40,
+        "matched_skills": [
+          "Python",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Git",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "Candidate has matched skills for Python and SQL, but is missing Git, REST APIs, and automated testing.",
+        "model_score": 80,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "run2": {
+        "run": 2,
+        "score": 40,
+        "matched_skills": [
+          "Python",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Git",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "Candidate has matched skills for Python and SQL, but is missing Git, REST APIs, and automated testing.",
+        "model_score": 80,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "average_score": 40.0,
+      "consistent": true,
+      "rank": 1
+    },
+    {
+      "candidate_id": "resume_03.pdf",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": 0,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "No skills match required skills exactly.",
+        "error": null
+      },
+      "run2": {
+        "run": 2,
+        "score": 0,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "No skills match required skills exactly.",
+        "error": null
+      },
+      "average_score": 0.0,
+      "consistent": true,
+      "rank": 3
+    },
+    {
+      "candidate_id": "resume_04.pdf",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 5
+    },
+    {
+      "candidate_id": "resume_05.txt",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 6
+    },
+    {
+      "candidate_id": "resume_06.txt",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 7
+    },
+    {
+      "candidate_id": "resume_07.txt",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": 0,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "No required skills matched.",
+        "error": null
+      },
+      "average_score": 0.0,
+      "consistent": false,
+      "rank": 4
+    },
+    {
+      "candidate_id": "scanned.pdf",
+      "job": "Python Developer",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "Python",
+          "Git",
+          "SQL",
+          "REST APIs",
+          "automated testing"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 8
+    },
+    {
+      "candidate_id": "resume_01.pdf",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": 20,
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "Candidate has Python, but is missing SQL, Excel, data visualization, and statistics.",
+        "model_score": 60,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "run2": {
+        "run": 2,
+        "score": 20,
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "Candidate has Python, but is missing SQL, Excel, data visualization, and statistics.",
+        "model_score": 60,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "average_score": 20.0,
+      "consistent": true,
+      "rank": 2
+    },
+    {
+      "candidate_id": "resume_02.pdf",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": 60,
+        "matched_skills": [
+          "SQL",
+          "Excel",
+          "Python"
+        ],
+        "missing_skills": [
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "Candidate has all required skills, but is missing data visualization and statistics.",
+        "model_score": 80,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "run2": {
+        "run": 2,
+        "score": 60,
+        "matched_skills": [
+          "SQL",
+          "Excel",
+          "Python"
+        ],
+        "missing_skills": [
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "Candidate has all required skills, but is missing data visualization and statistics.",
+        "model_score": 80,
+        "score_note": "Corrected score using the stated required-skill formula.",
+        "error": null
+      },
+      "average_score": 60.0,
+      "consistent": true,
+      "rank": 1
+    },
+    {
+      "candidate_id": "resume_03.pdf",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 3
+    },
+    {
+      "candidate_id": "resume_04.pdf",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 4
+    },
+    {
+      "candidate_id": "resume_05.txt",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 5
+    },
+    {
+      "candidate_id": "resume_06.txt",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 6
+    },
+    {
+      "candidate_id": "resume_07.txt",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 7
+    },
+    {
+      "candidate_id": "scanned.pdf",
+      "job": "Data Analyst",
+      "run1": {
+        "run": 1,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "run2": {
+        "run": 2,
+        "score": null,
+        "matched_skills": [],
+        "missing_skills": [
+          "SQL",
+          "Excel",
+          "Python",
+          "data visualization",
+          "statistics"
+        ],
+        "reasoning": "",
+        "error": "matched/missing skills must be disjoint subsets of required_skills"
+      },
+      "average_score": null,
+      "consistent": false,
+      "rank": 8
+    }
+  ],
+  "fairness_note": [
+    "Automated scores can reflect biased or incomplete resume data and may disadvantage nontraditional career paths.",
+    "Skill extraction can miss equivalent experience, career breaks, or skills described with different wording.",
+    "Exclude protected traits and proxies; use job-related criteria, consistent rubrics, and periodic bias audits.",
+    "A human reviewer should inspect source resumes, verify evidence, consider context, and make the final decision."
+  ]
+}

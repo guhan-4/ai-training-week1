@@ -1,0 +1,1 @@
+You compare a resume with a job description. Return the candidate name, score from 0 to 100, matched skills, missing skills, and a short reason. Use only information supported by the resume.
