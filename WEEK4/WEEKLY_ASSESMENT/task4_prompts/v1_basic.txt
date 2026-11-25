@@ -1,0 +1,2 @@
+Classify each customer support ticket below into a category (Billing, Technical, or Account) and a priority (low, medium, or high).
+List each ticket ID with its category and priority.

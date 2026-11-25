@@ -1,0 +1,411 @@
+{
+  "backend": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "classification": {
+    "v1": {
+      "prompt_file": "v1_basic.txt",
+      "exact_correct": 0,
+      "total": 15,
+      "accuracy_pct": 0.0,
+      "category_correct": 0,
+      "priority_correct": 0,
+      "misses": [
+        {
+          "id": "T01",
+          "expected": "Billing/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T02",
+          "expected": "Billing/low",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T03",
+          "expected": "Billing/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T04",
+          "expected": "Billing/medium",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T05",
+          "expected": "Billing/low",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T06",
+          "expected": "Technical/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T07",
+          "expected": "Technical/medium",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T08",
+          "expected": "Technical/low",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T09",
+          "expected": "Technical/medium",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T10",
+          "expected": "Technical/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T11",
+          "expected": "Account/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T12",
+          "expected": "Account/medium",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T13",
+          "expected": "Account/low",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T14",
+          "expected": "Account/high",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        },
+        {
+          "id": "T15",
+          "expected": "Account/medium",
+          "predicted": "None/None",
+          "exact_ok": false,
+          "cat_ok": false,
+          "pri_ok": false
+        }
+      ]
+    },
+    "v2": {
+      "prompt_file": "v2_structured.txt",
+      "exact_correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "category_correct": 15,
+      "priority_correct": 15,
+      "misses": []
+    },
+    "v3": {
+      "prompt_file": "v3_few_shot.txt",
+      "exact_correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0,
+      "category_correct": 15,
+      "priority_correct": 15,
+      "misses": []
+    }
+  },
+  "chain_of_thought": {
+    "without_cot": {
+      "correct": 4,
+      "total": 5,
+      "items": [
+        {
+          "id": "WP1",
+          "expected": 129.6,
+          "parsed": 129.6,
+          "correct": true,
+          "raw": "129.60"
+        },
+        {
+          "id": "WP2",
+          "expected": 75.0,
+          "parsed": 75.0,
+          "correct": true,
+          "raw": "75"
+        },
+        {
+          "id": "WP3",
+          "expected": 18.0,
+          "parsed": 18.0,
+          "correct": true,
+          "raw": "18"
+        },
+        {
+          "id": "WP4",
+          "expected": 378.0,
+          "parsed": 248.0,
+          "correct": false,
+          "raw": "248"
+        },
+        {
+          "id": "WP5",
+          "expected": 40.0,
+          "parsed": 40.0,
+          "correct": true,
+          "raw": "40"
+        }
+      ]
+    },
+    "with_cot": {
+      "correct": 5,
+      "total": 5,
+      "items": [
+        {
+          "id": "WP1",
+          "expected": 129.6,
+          "parsed": 129.6,
+          "correct": true,
+          "raw": "To find the final price of the jacket, let's break it down step by step:\n\n**Step 1: Calculate the price after the 25% markup.**\n* Original price = $120\n* Markup amount = $120 \\times 0.25 = $30\n* Price after markup = $120 + $30 = $150\n\n**Step 2: Calculate the price after the 20% discount.**\n* Discount amount = $150 \\times 0.20 = $30\n* Price after discount = $150 - $30 = $120\n\n**Step 3: Calculate the final price with the 8% sales tax applied.**\n* Sales tax amount = $120 \\times 0.08 = $9.60\n* Final price = $120 + $9.60 = $129.60\n\nFinal Answer: 129.60"
+        },
+        {
+          "id": "WP2",
+          "expected": 75.0,
+          "parsed": 75.0,
+          "correct": true,
+          "raw": "To find the cost of the backup drive, let's break the problem down step by step:\n\n1. Let the cost of the backup drive be $x$.\n2. Since the server costs $1,000 more than the backup drive, the cost of the server is $x + 1,000$.\n3. Together, the server and the backup drive cost $1,150. We can write this as an equation:\n   $$\\text{Backup drive} + \\text{Server} = 1,150$$\n   $$x + (x + 1000) = 1150$$\n4. Combine like terms:\n   $$2x + 1000 = 1150$$\n5. Subtract 1,000 from both sides of the equation:\n   $$2x = 1150 - 1000$$\n   $$2x = 150$$\n6. Divide by 2 to solve for $x$:\n   $$x = \\frac{150}{2}$$\n   $$x = 75$$\n\nFinal Answer: 75"
+        },
+        {
+          "id": "WP3",
+          "expected": 18.0,
+          "parsed": 18.0,
+          "correct": true,
+          "raw": "To find out how many hours 4 engineers will take to deploy 36 microservices, let's break it down step by step:\n\n1. **Calculate the total engineer-hours required for the initial task:**\n   - 6 engineers take 8 hours each.\n   - Total engineer-hours = $6 \\text{ engineers} \\times 8 \\text{ hours} = 48 \\text{ engineer-hours}$.\n\n2. **Calculate the rate of deployment per engineer-hour:**\n   - They deploy 24 microservices in 48 engineer-hours.\n   - Rate = $\\frac{24 \\text{ microservices}}{48 \\text{ engineer-hours}} = 0.5 \\text{ microservices per engineer-hour}$ (or 2 engineer-hours per microservice).\n\n3. **Calculate the total engineer-hours required for the new task:**\n   - We need to deploy 36 microservices.\n   - At a rate of 0.5 microservices per engineer-hour, the total engineer-hours needed = $\\frac{36 \\text{ microservices}}{0.5 \\text{ microservices per engineer-hour}} = 72 \\text{ engineer-hours}$.\n\n4. **Calculate the time it takes for 4 engineers to complete this work:**\n   - Total hours = $\\frac{\\text{Total engineer-hours}}{\\text{Number of engineers}}$\n   - Total hours = $\\frac{72 \\text{ engineer-hours}}{4 \\text{ engineers}} = 18 \\text{ hours}$.\n\nFinal Answer: 18"
+        },
+        {
+          "id": "WP4",
+          "expected": 378.0,
+          "parsed": 378.0,
+          "correct": true,
+          "raw": "To find the final number of units in the warehouse, let's break the process down step by step:\n\n1. **Initial Stock:**\n   The warehouse starts with 400 units.\n\n2. **Monday Shipment:**\n   The warehouse ships 35% of the units.\n   * Units shipped = $35\\% \\text{ of } 400 = 0.35 \\times 400 = 140$ units.\n   * Remaining units = $400 - 140 = 260$ units.\n\n3. **Restock:**\n   The warehouse receives a restock equal to 50% of the *remaining* units.\n   * Restock amount = $50\\% \\text{ of } 260 = 0.50 \\times 260 = 130$ units.\n   * New total = $260 + 130 = 390$ units.\n\n4. **Damage Loss:**\n   The warehouse loses 12 units to damage.\n   * Final units remaining = $390 - 12 = 378$ units.\n\nFinal Answer: 378"
+        },
+        {
+          "id": "WP5",
+          "expected": 40.0,
+          "parsed": 40.0,
+          "correct": true,
+          "raw": "To find the average speed for the entire round trip, we need to use the formula for average speed:\n\n$$\\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}}$$\n\n**Step 1: Calculate the distance for each leg of the trip.**\n* Distance to the hub = $60\\text{ km}$\n* Return distance = $60\\text{ km}$\n* **Total Distance** = $60\\text{ km} + 60\\text{ km} = 120\\text{ km}$\n\n**Step 2: Calculate the time taken for each leg of the trip.**\n* Time to the hub ($t_1$) = $\\frac{\\text{Distance}}{\\text{Speed}} = \\frac{60\\text{ km}}{30\\text{ km/h}} = 2\\text{ hours}$\n* Time for the return trip ($t_2$) = $\\frac{\\text{Distance}}{\\text{Speed}} = \\frac{60\\text{ km}}{60\\text{ km/h}} = 1\\text{ hour}$\n\n**Step 3: Calculate the total time.**\n* **Total Time** = $2\\text{ hours} + 1\\text{ hour} = 3\\text{ hours}$\n\n**Step 4: Calculate the average speed for the entire trip.**\n* $\\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} = \\frac{120\\text{ km}}{3\\text{ hours}} = 40\\text{ km/h}$\n\nFinal Answer: 40"
+        }
+      ]
+    }
+  },
+  "sampling": {
+    "temp=0.0": {
+      "runs": 5,
+      "unique_outputs": 5,
+      "lexical_diversity": 0.462,
+      "outputs": [
+        "Your perfect brew, pinned to a precise degree, from the first piping sip to the last.",
+        "Command your caffeine's destiny with precise temperature control, keeping every single sip perfectly hot.",
+        "Your perfect shot, maintained at the exact, ideal temperature from the first sip to the last.",
+        "Your perfect sip, held at your exact temperature, from the very first drop to the last.",
+        "Sip your coffee at the exact degree of perfection, from the first drop to the last."
+      ]
+    },
+    "temp=0.7": {
+      "runs": 5,
+      "unique_outputs": 5,
+      "lexical_diversity": 0.462,
+      "outputs": [
+        "Every single sip stays perfectly hot, matching your exact ideal temperature from the first drop.",
+        "Your perfect espresso, brewed at your ideal temperature, held precisely hot from the first sip on.",
+        "Your perfect sip, locked at your ideal temperature, from the very first drop to the last.",
+        "Your perfect sip, held at your exact temperature, from the very first drop to the last.",
+        "Pour perfection into every sip, with a smart mug that holds your exact temperature forever."
+      ]
+    },
+    "temp=1.2": {
+      "runs": 5,
+      "unique_outputs": 5,
+      "lexical_diversity": 0.418,
+      "outputs": [
+        "Your perfect espresso, brewed at your exact temperature, held endlessly in the palm of your hand.",
+        "Your perfect sip, held at your ideal temperature, from the very first drop to the last.",
+        "Sip perfection from the first drop to the last, maintained at your exact preferred temperature.",
+        "Sip your coffee at the absolute peak of perfection, from the very first drop to the last.",
+        "Precision-heated perfection in your palm, keeping every single sip at your exact ideal temperature."
+      ]
+    },
+    "top_p=0.3 (temp=0.9)": {
+      "runs": 5,
+      "unique_outputs": 5,
+      "lexical_diversity": 0.37,
+      "outputs": [
+        "Your coffee, dialed to absolute perfection, held at your exact ideal temperature from first drop to last.",
+        "Sip your liquid masterpiece at the exact, flawless temperature from the first drop to the last.",
+        "Sip perfection from the first drop to the last, maintained at your precise, ideal temperature.",
+        "Sip at the absolute peak of perfection, with your ideal temperature locked in every single drop.",
+        "Sip your coffee at the absolute peak of perfection, from the very first drop to the last."
+      ]
+    },
+    "top_p=0.95 (temp=0.9)": {
+      "runs": 5,
+      "unique_outputs": 4,
+      "lexical_diversity": 0.364,
+      "outputs": [
+        "Sip perfection from the first drop to the last, maintained at your exact, ideal temperature.",
+        "Precision temperature control meets handcrafted perfection, ensuring your final sip stays as piping hot as your first.",
+        "Sip perfection from the first drop to the last, maintained at your exact, ideal temperature.",
+        "Sip perfection from the first drop to the last, maintained at your exact, personalized temperature.",
+        "Your perfect sip, held at the exact degree, from the first drop to the last."
+      ]
+    }
+  },
+  "extraction": {
+    "plain": {
+      "invalid_count": 5,
+      "valid_count": 0,
+      "exact_field_match": 0,
+      "total": 5,
+      "details": [
+        {
+          "id": "R01",
+          "valid_pydantic_json": false,
+          "exact_field_match": false,
+          "error": "1 validation error for ResumeExtraction",
+          "raw": "```json\n{\n  \"name\": \"Aarav Mehta\",\n  \"skills\": [\"Python\", \"FastAPI\", \"PostgreSQL\", \"Docker\", \"Distributed APIs\"],\n  \"years_experience\": 5\n}\n```\nHere is the extracted resume information in JSON format."
+        },
+        {
+          "id": "R02",
+          "valid_pydantic_json": false,
+          "exact_field_match": false,
+          "error": "1 validation error for ResumeExtraction",
+          "raw": "Here is the extracted information from the resume:\n\n```json\n{\n  \"name\": \"Sneha Kulkarni\",\n  \"skills\": [\"SQL\", \"Tableau\", \"Python\", \"dbt\"],\n  \"years_experience\": 3.5\n}\n```\n\nSneha Kulkarni has 3.5 years of experience as a data analyst with expertise in SQL, Tableau, Python, and dbt."
+        },
+        {
+          "id": "R03",
+          "valid_pydantic_json": false,
+          "exact_field_match": false,
+          "error": "1 validation error for ResumeExtraction",
+          "raw": "Here is the extracted information from the resume.\n\n```json\n{\n  \"name\": \"Rohan Verma\",\n  \"skills\": [\n    \"AWS\",\n    \"Terraform\",\n    \"Kubernetes\",\n    \"Linux automation\"\n  ],\n  \"years_experience\": 8\n}\n```"
+        },
+        {
+          "id": "R04",
+          "valid_pydantic_json": false,
+          "exact_field_match": false,
+          "error": "1 validation error for ResumeExtraction",
+          "raw": "```json\n{\n  \"name\": \"Meera Iyer\",\n  \"skills\": [\n    \"TypeScript\",\n    \"React\",\n    \"Next.js\",\n    \"CSS\"\n  ],\n  \"years_experience\": 2\n}\n```\nHere is the extracted information based on the provided resume."
+        },
+        {
+          "id": "R05",
+          "valid_pydantic_json": false,
+          "exact_field_match": false,
+          "error": "1 validation error for ResumeExtraction",
+          "raw": "```json\n{\n  \"name\": \"Vikram Rao\",\n  \"skills\": [\n    \"Machine Learning Engineering\",\n    \"PyTorch\",\n    \"Scikit-learn\",\n    \"MLflow\",\n    \"Spark\"\n  ],\n  \"years_experience\": 6\n}\n```\nHere is the extracted information from the provided resume in JSON format."
+        }
+      ]
+    },
+    "json_mode": {
+      "invalid_count": 0,
+      "valid_count": 5,
+      "exact_field_match": 4,
+      "total": 5,
+      "details": [
+        {
+          "id": "R01",
+          "valid_pydantic_json": true,
+          "exact_field_match": true,
+          "error": null,
+          "raw": "{\n  \"name\": \"Aarav Mehta\",\n  \"skills\": [\n    \"Python\",\n    \"FastAPI\",\n    \"PostgreSQL\",\n    \"Docker\"\n  ],\n  \"years_experience\": 5\n}"
+        },
+        {
+          "id": "R02",
+          "valid_pydantic_json": true,
+          "exact_field_match": true,
+          "error": null,
+          "raw": "{\n  \"name\": \"Sneha Kulkarni\",\n  \"skills\": [\n    \"SQL\",\n    \"Tableau\",\n    \"Python\",\n    \"dbt\"\n  ],\n  \"years_experience\": 3.5\n}"
+        },
+        {
+          "id": "R03",
+          "valid_pydantic_json": true,
+          "exact_field_match": false,
+          "error": null,
+          "raw": "{\n  \"name\": \"Rohan Verma\",\n  \"skills\": [\n    \"AWS\",\n    \"Terraform\",\n    \"Kubernetes\",\n    \"Linux automation\"\n  ],\n  \"years_experience\": 8\n}"
+        },
+        {
+          "id": "R04",
+          "valid_pydantic_json": true,
+          "exact_field_match": true,
+          "error": null,
+          "raw": "{\n  \"name\": \"Meera Iyer\",\n  \"skills\": [\"TypeScript\", \"React\", \"Next.js\", \"CSS\"],\n  \"years_experience\": 2\n}"
+        },
+        {
+          "id": "R05",
+          "valid_pydantic_json": true,
+          "exact_field_match": true,
+          "error": null,
+          "raw": "{\n  \"name\": \"Vikram Rao\",\n  \"skills\": [\"PyTorch\", \"Scikit-learn\", \"MLflow\", \"Spark\"],\n  \"years_experience\": 6\n}"
+        }
+      ]
+    }
+  },
+  "prompt_rewrites": [
+    {
+      "title": "1. Ambiguous Task -> Structured Role + Schema",
+      "bad_prompt": "Tell me about this resume: Aarav Mehta is a backend engineer with 5 years of experience in Python, FastAPI, PostgreSQL, and Docker.",
+      "bad_output": "Based on the brief summary provided, **Aarav Mehta** appears to be a strong, specialized **Backend Engineer** with a solid mid-level foundation. \n\nHere is an analysis of what his profile suggests:\n\n### **Core Strengths & Tech Stack**\n* **Primary Language (Python):** Python is heavily used in modern web development, data engineering, and AI/ML backends. Aarav likely focuses on building clean, readable, and scalable server-side logic.\n* **Modern Framework (FastAPI):** This is a key differentiator. FastAPI is currently one of the most popular Python frameworks because it is extremely fast, asynchronous by default, and automatically generates API documentation (Swagger/OpenAPI). This suggests Aarav builds high-performance RESTful APIs or microservices.\n* **Database (PostgreSQL):** A robust, enterprise-grade relational database. Knowing PostgreSQL implies he understands relational data modeling, indexing, writing complex queries, and data integrity.\n* **Containerization (Docker):** Essential for modern DevOps and deployment. It means he knows how to containerize his applications to ensure they run consistently across different environments (development, staging, production).\n\n### **Experience Level (5 Years)**\n* With **5 years of experience**, Aarav is likely at a **Mid-to-Senior level**. \n* At this stage, he should be capable of designing system architectures independently, writing unit/integration tests, optimizing database queries, mentoring junior developers, and collaborating with frontend engineers and product managers.\n\n---\n\n### **What is Missing? (To make this resume truly shine)**\nWhile the core stack is impressive, a great resume needs context and impact. To evaluate him further, I would look for:\n1. **System Design & Scale:** Does he handle high-traffic systems? Does he use caching (Redis), message brokers (RabbitMQ, Kafka), or cloud services (AWS, GCP)?\n2. **Quantifiable Impact:** Did he \"build APIs,\" or did he *\"reduce API response time by 40% using FastAPI and database indexing\"*? \n3. **CI/CD & Testing:** Experience with GitHub Actions, pytest, or Kubernetes would round him out as a full-lifecycle backend developer.\n\n### **Ideal Roles for Aarav**\n* Python Backend Developer / Engineer\n* Software Engineer (Microservices)\n* API Developer\n* Full-Stack Engineer (if he has React/Vue experience on the side)",
+      "good_prompt": "Role: Technical recruiter.\nTask: Summarize candidate fit in 2 bullet points (experience and core stack) using only stated facts.\nConstraints: Maximum 35 words total. Do not infer education or seniority titles not written.\nResume: Aarav Mehta is a backend engineer with 5 years of experience in Python, FastAPI, PostgreSQL, and Docker.",
+      "good_output": "* **Experience:** 5 years as a backend engineer.\n* **Core Stack:** Python, FastAPI, PostgreSQL, and Docker."
+    },
+    {
+      "title": "2. Unconstrained Support Reply -> Bounded Tone & Action Items",
+      "bad_prompt": "Write something for a customer whose package is late.",
+      "bad_output": "Here are a few options, ranging from short and sweet to more detailed, depending on the situation. \n\n### Option 1: Warm and proactive (Best for most situations)\n**Subject:** An update on your [Brand Name] order #[Order Number]\n\nHi [Customer Name],\n\nWe know you’re eagerly awaiting your order, and we’re writing to let you know it’s running a little later than expected. \n\nYour package is currently in transit with [Carrier Name], but it has hit a minor delay. The new estimated delivery date is **[New Date]**. \n\nYou can track the live status of your shipment here: [Tracking Link]\n\nWe sincerely apologize for the wait and any inconvenience this may cause. If you have any questions or if you need your items by a specific date, just reply to this email and our team will be happy to help.\n\nBest,\n\n[Your Name/Company Name]\n\n***\n\n### Option 2: Short and direct (Best for automated updates or quick texts)\n**Subject:** Update: Your order #[Order Number] is running late\n\nHi [Customer Name],\n\nQuick update on order #[Order Number]: your package is delayed and is now expected to arrive on **[New Date]**. \n\nWe’re sorry for the hold-up! You can check the latest tracking info here: [Tracking Link]. \n\nThanks so much for your patience. Reach out to us at [Email/Phone] if you need anything at all.\n\nBest,\n\n[Your Name/Company Name]\n\n***\n\n### Option 3: Deeply apologetic (Best for high-value items or significant delays)\n**Subject:** We’re sorry—your order #[Order Number] is delayed\n\nDear [Customer Name],\n\nWe wanted to personally reach out because your recent order is taking longer to reach you than we promised. We know how frustrating it is to wait on a package, and we are so sorry for the delay. \n\nYour package is currently on its way with [Carrier Name] and is now scheduled to arrive on **[New Date]**. You can follow its journey here: [Tracking Link]\n\nWe take pride in getting your items to you quickly, and we’ve dropped the ball this time. To make it up to you, we’ve refunded your shipping costs [OR: here is a discount code for 20% off your next order: CODE20].\n\nThank you for your understanding and your patience. Please let us know if there is anything else we can do for you.\n\nWarmly,\n\n[Your Name/Company Name]\n\n***\n\n### 💡 Tips before you send:\n* **Check the tracking first:** Make sure you have the most up-to-date tracking link from the carrier.\n* **Set a realistic new date:** If the carrier doesn't provide a new date, give a safe window (e.g., \"within the next 2-3 business days\").\n* **Empower your team:** If the package is lost, be ready to offer an immediate replacement or refund.",
+      "good_prompt": "Role: Polite customer-support agent.\nTask: Acknowledge a 2-day shipping delay for order #ORD-771 and explain next steps.\nConstraints: Exactly 2 sentences, empathetic and concise, no placeholders like [Name], and do not promise refunds without verification.",
+      "good_output": "We sincerely apologize for the two-day delay regarding order #ORD-771 and understand how frustrating this is for you. Our team is actively tracking your shipment with the carrier, and we will email you the updated delivery details as soon as they become available."
+    },
+    {
+      "title": "3. Hallucination-Prone Policy Prompt -> Grounded Abstention Guardrail",
+      "bad_prompt": "Give the customer our exact VIP warranty credit dollar amount and promise instant cash back.",
+      "bad_output": "I cannot fulfill this request. I do not have access to specific customer accounts to provide VIP warranty credit dollar amounts, and I am not able to promise or issue instant cash back.",
+      "good_prompt": "Context: 'Standard warranty covers manufacturing defects within 12 months with replacement only.'\nQuestion: What is our VIP warranty credit dollar amount and can we issue instant cash back?\nConstraints: Answer strictly from Context. If the Context does not mention a detail, reply 'Not specified in policy; escalating to a billing specialist.' Never invent dollar credits.",
+      "good_output": "Not specified in policy; escalating to a billing specialist."
+    }
+  ]
+}

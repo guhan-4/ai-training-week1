@@ -1,0 +1,47 @@
+[
+  {
+    "id": "R01",
+    "text": "Aarav Mehta is a backend engineer with 5 years of experience building distributed APIs using Python, FastAPI, PostgreSQL, and Docker.",
+    "expected": {
+      "name": "Aarav Mehta",
+      "skills": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+      "years_experience": 5
+    }
+  },
+  {
+    "id": "R02",
+    "text": "Over the past 3.5 years, Sneha Kulkarni has worked as a data analyst specializing in SQL, Tableau, Python, and dbt for retail forecasting.",
+    "expected": {
+      "name": "Sneha Kulkarni",
+      "skills": ["SQL", "Tableau", "Python", "dbt"],
+      "years_experience": 3.5
+    }
+  },
+  {
+    "id": "R03",
+    "text": "Rohan Verma brings 8 years of cloud infrastructure experience across AWS, Terraform, Kubernetes, and Linux automation.",
+    "expected": {
+      "name": "Rohan Verma",
+      "skills": ["AWS", "Terraform", "Kubernetes", "Linux"],
+      "years_experience": 8
+    }
+  },
+  {
+    "id": "R04",
+    "text": "Meera Iyer is a frontend developer with 2 years of experience shipping accessible web apps with TypeScript, React, Next.js, and CSS.",
+    "expected": {
+      "name": "Meera Iyer",
+      "skills": ["TypeScript", "React", "Next.js", "CSS"],
+      "years_experience": 2
+    }
+  },
+  {
+    "id": "R05",
+    "text": "Vikram Rao has 6 years of machine learning engineering experience deploying models in PyTorch, Scikit-learn, MLflow, and Spark.",
+    "expected": {
+      "name": "Vikram Rao",
+      "skills": ["PyTorch", "Scikit-learn", "MLflow", "Spark"],
+      "years_experience": 6
+    }
+  }
+]

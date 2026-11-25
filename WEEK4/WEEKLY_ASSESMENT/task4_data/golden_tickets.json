@@ -1,0 +1,92 @@
+[
+  {
+    "id": "T01",
+    "text": "I was charged twice on my Visa card for invoice #INV-4012 this morning. Please reverse the extra $99 immediately.",
+    "category": "Billing",
+    "priority": "high"
+  },
+  {
+    "id": "T02",
+    "text": "Could you update the billing address on future invoices to our new office in Bengaluru before next month's renewal?",
+    "category": "Billing",
+    "priority": "low"
+  },
+  {
+    "id": "T03",
+    "text": "Our annual renewal payment failed due to an expired card, and the workspace is now locked right before our client demo in two hours.",
+    "category": "Billing",
+    "priority": "high"
+  },
+  {
+    "id": "T04",
+    "text": "We downgraded from 20 seats to 12 seats last week, but the prorated credit has not appeared on our current statement.",
+    "category": "Billing",
+    "priority": "medium"
+  },
+  {
+    "id": "T05",
+    "text": "Can you email me a PDF copy of our March 2026 tax receipt for our quarterly bookkeeping?",
+    "category": "Billing",
+    "priority": "low"
+  },
+  {
+    "id": "T06",
+    "text": "Our production webhook endpoint is returning 502 Bad Gateway errors on every order event since 09:00 UTC, halting fulfillment.",
+    "category": "Technical",
+    "priority": "high"
+  },
+  {
+    "id": "T07",
+    "text": "The CSV export button on the analytics tab spins for 30 seconds and downloads an empty file, though the dashboard charts still load.",
+    "category": "Technical",
+    "priority": "medium"
+  },
+  {
+    "id": "T08",
+    "text": "In dark mode on Firefox, the sidebar tooltip slightly overlaps the search icon. Everything still works fine.",
+    "category": "Technical",
+    "priority": "low"
+  },
+  {
+    "id": "T09",
+    "text": "Our CI pipeline fails with SSL handshake timeout when calling v2/reports API from eu-central-1; retries occasionally succeed.",
+    "category": "Technical",
+    "priority": "medium"
+  },
+  {
+    "id": "T10",
+    "text": "After deploying v4.8 of the SDK, our authentication callback crashes with KeyError 'refresh_token' for all mobile users.",
+    "category": "Technical",
+    "priority": "high"
+  },
+  {
+    "id": "T11",
+    "text": "Someone changed the recovery email on my admin profile without my permission and I am completely locked out.",
+    "category": "Account",
+    "priority": "high"
+  },
+  {
+    "id": "T12",
+    "text": "Please transfer organization ownership from our former manager (sam@acme.io) to me (priya@acme.io) and revoke his seat.",
+    "category": "Account",
+    "priority": "medium"
+  },
+  {
+    "id": "T13",
+    "text": "I would like to update my display name and profile timezone from PST to IST in my user preferences.",
+    "category": "Account",
+    "priority": "low"
+  },
+  {
+    "id": "T14",
+    "text": "After our company rotated SAML SSO certificates, new employees cannot sign in, though existing sessions still work.",
+    "category": "Account",
+    "priority": "high"
+  },
+  {
+    "id": "T15",
+    "text": "Please enable mandatory two-factor authentication for all 25 team seats by the end of this week.",
+    "category": "Account",
+    "priority": "medium"
+  }
+]
