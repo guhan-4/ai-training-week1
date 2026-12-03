@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Chat</title>
+    <style>
+      :root { color-scheme: light; font: 16px system-ui, sans-serif; background: #f4f6fb; color: #172033; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #fff; border-bottom: 1px solid #dfe4ee; }
+      h1 { margin: 0; font-size: 1.25rem; }
+      .settings { display: flex; align-items: center; gap: .6rem; }
+      .settings input { width: min(320px, 42vw); }
+      main { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1rem; max-width: 1200px; height: calc(100vh - 76px); margin: 1rem auto; padding: 0 1rem; }
+      aside, .chat { min-height: 0; background: #fff; border: 1px solid #dfe4ee; border-radius: 12px; }
+      aside { display: flex; flex-direction: column; padding: 1rem; }
+      .sidebar-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+      h2 { margin: 0; font-size: 1rem; }
+      #session-list { display: grid; gap: .5rem; overflow-y: auto; margin-top: 1rem; }
+      .session-item { width: 100%; padding: .75rem; text-align: left; background: #f6f7fa; border: 1px solid transparent; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
+      .session-item:hover, .session-item.active { background: #eef2ff; border-color: #6875f5; }
+      .session-date { display: block; margin-top: .25rem; color: #667085; font-size: .75rem; }
+      .chat { display: flex; flex-direction: column; }
+      .chat-heading { padding: 1rem 1.25rem; border-bottom: 1px solid #e8ebf2; }
+      #messages { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; }
+      .message { max-width: 85%; margin: 0 0 .85rem; padding: .75rem 1rem; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .message.user { margin-left: auto; background: #e8edff; }
+      .message.assistant { margin-right: auto; background: #f1f3f7; }
+      .message-label { display: block; margin-bottom: .25rem; color: #5b6475; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+      #chat-form { display: flex; gap: .5rem; padding: 1rem; border-top: 1px solid #e8ebf2; }
+      input { min-width: 0; padding: .65rem .75rem; border: 1px solid #cbd2df; border-radius: 7px; }
+      #content { flex: 1; }
+      button { padding: .6rem .85rem; color: #fff; background: #4c5bd4; border: 0; border-radius: 7px; font: inherit; cursor: pointer; }
+      button:disabled { opacity: .55; cursor: wait; }
+      .secondary { color: #344054; background: #eef0f5; }
+      #status { min-height: 1.5rem; margin: 0; padding: 0 1rem 1rem; color: #475467; }
+      #status.error { color: #b42318; font-weight: 600; }
+      #status.rate-limit { color: #9a3412; font-weight: 600; }
+      #status.loading { color: #3447b8; }
+      #usage { padding: 0 1rem .75rem; color: #667085; font-size: .8rem; }
+      @media (max-width: 700px) {
+        header { align-items: flex-start; flex-direction: column; gap: .75rem; padding: 1rem; }
+        .settings { width: 100%; }
+        .settings input { flex: 1; width: auto; }
+        main { grid-template-columns: 1fr; height: auto; }
+        aside { max-height: 220px; }
+        .chat { min-height: 60vh; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Gemini Chat</h1>
+      <div class="settings">
+        <label for="api-key">API key</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="Enter your API key">
+        <button id="refresh-sessions" class="secondary" type="button">Refresh</button>
+      </div>
+    </header>
+    <main>
+      <aside aria-label="Chat sessions">
+        <div class="sidebar-heading">
+          <h2>Sessions</h2>
+          <button id="new-session" type="button">New chat</button>
+        </div>
+        <div id="session-list" aria-live="polite"></div>
+      </aside>
+      <section class="chat" aria-label="Conversation">
+        <div class="chat-heading">
+          <h2 id="active-session">Choose or create a session</h2>
+        </div>
+        <div id="messages" aria-live="polite"></div>
+        <div id="usage"></div>
+        <form id="chat-form">
+          <input id="content" placeholder="Write a message..." autocomplete="off" required>
+          <button id="send" type="submit">Send</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script>
+      let activeSessionId = "";
+      const keyInput = document.querySelector("#api-key");
+      const sessionList = document.querySelector("#session-list");
+      const messages = document.querySelector("#messages");
+      const statusElement = document.querySelector("#status");
+      const usageElement = document.querySelector("#usage");
+      const sendButton = document.querySelector("#send");
+      const contentInput = document.querySelector("#content");
+      const apiHeaders = (json = false) => ({
+        "X-API-Key": keyInput.value.trim(),
+        ...(json ? { "Content-Type": "application/json" } : {})
+      });
+
+      function showStatus(message, kind = "") {
+        statusElement.textContent = message;
+        statusElement.className = kind;
+      }
+
+      function requireApiKey() {
+        if (keyInput.value.trim()) return true;
+        showStatus("Enter your API key in Settings first.", "error");
+        keyInput.focus();
+        return false;
+      }
+
+      async function showHttpError(response) {
+        let detail = `Request failed (${response.status}).`;
+        try {
+          detail = (await response.json()).detail || detail;
+        } catch (_) {}
+        if (response.status === 429) {
+          const retryAfter = response.headers.get("Retry-After");
+          detail = `Rate limit exceeded.${retryAfter ? ` Try again in ${retryAfter} seconds.` : ""}`;
+          showStatus(detail, "rate-limit");
+        } else {
+          showStatus(detail, "error");
+        }
+      }
+
+      function renderMessages(items) {
+        const fragment = document.createDocumentFragment();
+        for (const item of items) {
+          const bubble = document.createElement("article");
+          bubble.className = `message ${item.role}`;
+          const label = document.createElement("span");
+          label.className = "message-label";
+          label.textContent = item.role;
+          const text = document.createElement("span");
+          text.textContent = item.content;
+          bubble.append(label, text);
+          fragment.append(bubble);
+        }
+        messages.replaceChildren(fragment);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      async function refreshSessions(selectId = activeSessionId) {
+        if (!requireApiKey()) return false;
+        const response = await fetch("/sessions", { headers: apiHeaders() });
+        if (!response.ok) {
+          await showHttpError(response);
+          return false;
+        }
+        const data = await response.json();
+        sessionList.replaceChildren();
+        for (const session of data.sessions) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = `session-item${session.id === selectId ? " active" : ""}`;
+          button.textContent = `Chat ${session.id.slice(0, 8)}`;
+          const date = document.createElement("span");
+          date.className = "session-date";
+          date.textContent = new Date(session.created_at).toLocaleString();
+          button.append(date);
+          button.addEventListener("click", () => openSession(session.id));
+          sessionList.append(button);
+        }
+        return true;
+      }
+
+      async function loadMessages(sessionId) {
+        const response = await fetch(`/sessions/${sessionId}/messages`, {
+          headers: apiHeaders()
+        });
+        if (!response.ok) throw new Error((await response.json()).detail || "Could not load messages.");
+        const data = await response.json();
+        renderMessages(data.messages);
+        usageElement.textContent =
+          `Session usage: ${data.usage.total_tokens} tokens · $${data.usage.total_cost_usd.toFixed(8)}`;
+      }
+
+      async function openSession(sessionId) {
+        if (!requireApiKey()) return;
+        activeSessionId = sessionId;
+        document.querySelector("#active-session").textContent = `Chat ${sessionId.slice(0, 8)}`;
+        showStatus("Loading previous messages...", "loading");
+        try {
+          await loadMessages(sessionId);
+          if (await refreshSessions(sessionId)) showStatus("Previous messages loaded.");
+        } catch (error) {
+          showStatus(error.message, "error");
+        }
+      }
+
+      document.querySelector("#new-session").addEventListener("click", async () => {
+        if (!requireApiKey()) return;
+        showStatus("Creating a session...", "loading");
+        try {
+          const response = await fetch("/sessions", {
+            method: "POST",
+            headers: apiHeaders(true)
+          });
+          if (!response.ok) return showHttpError(response);
+          const data = await response.json();
+          activeSessionId = data.id;
+          document.querySelector("#active-session").textContent = `Chat ${data.id.slice(0, 8)}`;
+          renderMessages([]);
+          usageElement.textContent = "Session usage: 0 tokens · $0.00000000";
+          if (await refreshSessions(data.id)) showStatus("New session ready.");
+        } catch (error) {
+          showStatus(`Could not create session: ${error.message}`, "error");
+        }
+      });
+
+      document.querySelector("#refresh-sessions").addEventListener("click", async () => {
+        try {
+          if (await refreshSessions()) showStatus("Session list refreshed.");
+        } catch (error) {
+          showStatus(`Could not load sessions: ${error.message}`, "error");
+        }
+      });
+      keyInput.addEventListener("change", () => {
+        refreshSessions().catch((error) =>
+          showStatus(`Could not load sessions: ${error.message}`, "error")
+        );
+      });
+
+      document.querySelector("#chat-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!requireApiKey()) return;
+        if (!activeSessionId) {
+          showStatus("Create or choose a session first.", "error");
+          return;
+        }
+        const content = contentInput.value.trim();
+        if (!content) return;
+
+        const userBubble = document.createElement("article");
+        userBubble.className = "message user";
+        userBubble.textContent = `You: ${content}`;
+        const assistantBubble = document.createElement("article");
+        assistantBubble.className = "message assistant";
+        assistantBubble.textContent = "Gemini: ";
+        messages.append(userBubble, assistantBubble);
+        messages.scrollTop = messages.scrollHeight;
+        sendButton.disabled = true;
+        contentInput.disabled = true;
+        showStatus("Waiting for Gemini...", "loading");
+
+        try {
+          const response = await fetch(`/sessions/${activeSessionId}/chat`, {
+            method: "POST",
+            headers: apiHeaders(true),
+            body: JSON.stringify({ content })
+          });
+          if (!response.ok) {
+            await loadMessages(activeSessionId);
+            await showHttpError(response);
+            return;
+          }
+          contentInput.value = "";
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          let streamError = "";
+          while (true) {
+            const { value, done } = await reader.read();
+            buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+            let boundary = buffer.indexOf("\n\n");
+            while (boundary >= 0) {
+              const block = buffer.slice(0, boundary);
+              buffer = buffer.slice(boundary + 2);
+              const eventName = block.match(/^event: (.+)$/m)?.[1] || "message";
+              const data = block.split("\n")
+                .filter((line) => line.startsWith("data: "))
+                .map((line) => line.slice(6))
+                .join("\n");
+              if (data) {
+                const parsed = JSON.parse(data);
+                if (parsed === "[DONE]") {
+                  boundary = buffer.indexOf("\n\n");
+                  continue;
+                }
+                if (eventName === "error") {
+                  streamError = parsed;
+                  showStatus(parsed, "error");
+                } else if (eventName === "usage") {
+                  usageElement.textContent =
+                    `This reply: ${parsed.total_tokens} tokens · $${parsed.cost_usd.toFixed(8)}`;
+                  showStatus("Reply complete.", "success");
+                } else {
+                  assistantBubble.textContent += parsed;
+                  messages.scrollTop = messages.scrollHeight;
+                  showStatus("Receiving streamed response...", "loading");
+                }
+              }
+              boundary = buffer.indexOf("\n\n");
+            }
+            if (done) break;
+          }
+          await loadMessages(activeSessionId);
+          await refreshSessions(activeSessionId);
+          if (streamError) showStatus(streamError, "error");
+        } catch (error) {
+          showStatus(`Connection or CORS error: ${error.message}`, "error");
+          try {
+            await loadMessages(activeSessionId);
+          } catch (_) {}
+        } finally {
+          sendButton.disabled = false;
+          contentInput.disabled = false;
+          contentInput.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
